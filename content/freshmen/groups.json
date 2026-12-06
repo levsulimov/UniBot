@@ -1,0 +1,4 @@
+{
+  "description": "Optional exact group-to-faculty/program mapping. Do not infer faculty from an unverified prefix.",
+  "items": []
+}

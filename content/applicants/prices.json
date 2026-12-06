@@ -1,0 +1,62 @@
+{
+  "title": "Стоимость обучения",
+  "source": {
+    "url": "https://www.fa.ru/for-applicants/bachelor/price/",
+    "period": "2026/2027",
+    "checkedAt": "2026-09-19"
+  },
+  "items": [
+    {
+      "programId": "economics",
+      "academicYear": "2026/2027",
+      "amount": 650000,
+      "currency": "RUB",
+      "period": "первый год обучения",
+      "note": "Москва, очная форма; поступление на 1 курс в 2026/2027. Условия скидок уточняйте отдельно.",
+      "source": {
+        "url": "https://www.fa.ru/upload/constructor/503/ucgec8qw7oraczanlyunu9bhm7il3g0q/stoimost-bak-msk-1.pdf",
+        "period": "2026/2027, поступающие на 1 курс",
+        "checkedAt": "2026-09-19"
+      }
+    },
+    {
+      "programId": "innovation",
+      "academicYear": "2026/2027",
+      "amount": 450000,
+      "currency": "RUB",
+      "period": "первый год обучения",
+      "note": "Москва, очная форма; поступление на 1 курс в 2026/2027. Условия скидок уточняйте отдельно.",
+      "source": {
+        "url": "https://www.fa.ru/upload/constructor/503/ucgec8qw7oraczanlyunu9bhm7il3g0q/stoimost-bak-msk-1.pdf",
+        "period": "2026/2027, поступающие на 1 курс",
+        "checkedAt": "2026-09-19"
+      }
+    },
+    {
+      "programId": "tourism",
+      "academicYear": "2026/2027",
+      "amount": 400000,
+      "currency": "RUB",
+      "period": "первый год обучения",
+      "note": "Москва, очная форма; поступление на 1 курс в 2026/2027. Условия скидок уточняйте отдельно.",
+      "source": {
+        "url": "https://www.fa.ru/upload/constructor/503/ucgec8qw7oraczanlyunu9bhm7il3g0q/stoimost-bak-msk-1.pdf",
+        "period": "2026/2027, поступающие на 1 курс",
+        "checkedAt": "2026-09-19"
+      }
+    },
+    {
+      "programId": "hospitality",
+      "academicYear": "2026/2027",
+      "amount": 400000,
+      "currency": "RUB",
+      "period": "первый год обучения",
+      "note": "Москва, очная форма; поступление на 1 курс в 2026/2027. Условия скидок уточняйте отдельно.",
+      "source": {
+        "url": "https://www.fa.ru/upload/constructor/503/ucgec8qw7oraczanlyunu9bhm7il3g0q/stoimost-bak-msk-1.pdf",
+        "period": "2026/2027, поступающие на 1 курс",
+        "checkedAt": "2026-09-19"
+      }
+    }
+  ]
+}

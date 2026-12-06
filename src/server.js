@@ -1,52 +1,40 @@
 import http from 'node:http';
-import { getConfig } from './config.js';
-import { UserRepository } from './user-repository.js';
+import { loadConfig } from './config.js';
+import { MaxClient } from './max-client.js';
+import { Database } from './database.js';
 import { BotService } from './bot-service.js';
-import { MaxClient, runPolling } from './max-client.js';
-import { processUpdate } from './update-handler.js';
+import { loadContent, validateContent } from './content.js';
+import { runPolling } from './polling.js';
+import { logError } from './logger.js';
+import { createAppHandler } from './mini-app.js';
+import { QuestionAnswerer } from './question-answerer.js';
+import { loadDocuments } from './knowledge.js';
 
-function readJson(request) {
-  return new Promise((resolve, reject) => {
-    let raw = '';
-    request.setEncoding('utf8');
-    request.on('data', (chunk) => { raw += chunk; if (raw.length > 1_000_000) request.destroy(); });
-    request.on('end', () => { try { resolve(JSON.parse(raw || '{}')); } catch { reject(new Error('Invalid JSON')); } });
-    request.on('error', reject);
-  });
+let config;
+try { config = loadConfig(); }
+catch (error) { console.error(`[ERROR] ${error.message}`); process.exit(1); }
+
+let db, client, server;
+try {
+  const content = validateContent(loadContent());
+  db = new Database(config.databasePath);
+  client = new MaxClient(config);
+  const answerer = new QuestionAnswerer(content, { apiKey: config.openRouterApiKey, model: config.openRouterModel, documents: loadDocuments() });
+  const bot = new BotService(db, client, content, logError, undefined, config.miniAppBotUsername, answerer);
+  const controller = new AbortController();
+  const health = { lastPollAt: null };
+  server = http.createServer(createAppHandler({ content, db, token: config.token, health }));
+  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(config.port, config.host, resolve); });
+  console.info('[INFO] UniBot started; MAX Long Polling enabled');
+  const shutdown = () => { controller.abort(); server.close(); };
+  process.once('SIGINT', shutdown);
+  process.once('SIGTERM', shutdown);
+  await runPolling({ db, client, bot, signal: controller.signal, health });
+} catch (error) {
+  logError('Application startup or database error', error);
+  process.exitCode = 1;
+} finally {
+  server?.close();
+  client?.close();
+  db?.close();
 }
-
-export function createServer({ service, client }) {
-  return http.createServer(async (request, response) => {
-    if (request.method === 'GET' && request.url === '/health') {
-      response.writeHead(200, { 'Content-Type': 'application/json' });
-      response.end(JSON.stringify({ status: 'ok' }));
-      return;
-    }
-    // Kept for compatibility with webhook delivery; long polling is started below.
-    if (request.method !== 'POST' || request.url !== '/max/webhook') {
-      response.writeHead(404).end(); return;
-    }
-    try {
-      await processUpdate({ update: await readJson(request), service, users, client });
-      response.writeHead(200).end();
-    } catch (error) {
-      console.error('Webhook processing error:', error);
-      response.writeHead(500).end();
-    }
-  });
-}
-
-const config = getConfig();
-const users = new UserRepository(config.databasePath);
-const service = new BotService(users);
-const client = new MaxClient({ token: config.maxToken, baseUrl: config.maxApiBaseUrl });
-const server = createServer({ service, client });
-const shutdown = new AbortController();
-
-server.listen(config.port, () => {
-  console.log(`UniBot is listening on port ${config.port}`);
-  runPolling({ client, signal: shutdown.signal, onUpdate: (update) => processUpdate({ update, service, users, client }) });
-});
-
-process.once('SIGINT', () => { shutdown.abort(); server.close(); users.close(); });
-process.once('SIGTERM', () => { shutdown.abort(); server.close(); users.close(); });

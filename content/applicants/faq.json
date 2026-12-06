@@ -1,0 +1,41 @@
+{
+  "title": "❓ FAQ абитуриента",
+  "source": {
+    "url": "https://www.fa.ru/for-applicants/bachelor/questions/",
+    "period": null,
+    "checkedAt": "2026-09-19"
+  },
+  "items": [
+    {
+      "title": "Нужна профильная математика или базовая?",
+      "text": "Если математика входит во вступительные испытания ЕГЭ, требуется профильный экзамен."
+    },
+    {
+      "title": "Где найти все программы и формы обучения?",
+      "text": "В официальном каталоге; список в UniBot пока неполный.",
+      "source": {
+        "url": "https://www.fa.ru/for-applicants/educational-programs/bachelor/",
+        "period": null,
+        "checkedAt": "2026-09-19"
+      }
+    },
+    {
+      "title": "Проходной балл прошлого года гарантирует поступление?",
+      "text": "Нет. Конкурс складывается заново каждый год; прошлогодняя статистика служит только ориентиром.",
+      "source": {
+        "url": "https://www.fa.ru/for-applicants/priyemka/statistika-priema/",
+        "period": null,
+        "checkedAt": "2026-09-19"
+      }
+    },
+    {
+      "title": "Где проверить цену именно моего года поступления?",
+      "text": "В прейскуранте для соответствующего набора. Стоимость для продолжающих обучение может отличаться.",
+      "source": {
+        "url": "https://www.fa.ru/for-applicants/bachelor/price/",
+        "period": "2026/2027",
+        "checkedAt": "2026-09-19"
+      }
+    }
+  ]
+}

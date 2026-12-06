@@ -1,0 +1,77 @@
+/* A bounded decorative intro: independent of JavaScript, APIs and the MAX SDK. */
+.app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: #1B2740;
+  animation: splash-exit 420ms cubic-bezier(.22, 1, .36, 1) 1400ms both;
+}
+.splash-content {
+  width: min(76vw, 440px);
+  text-align: center;
+  transform: translateY(-20px);
+}
+.splash-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: splash-reveal 750ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.splash-divider {
+  width: 48px;
+  height: 2px;
+  margin: 36px auto 28px;
+  background: #D9E7FF;
+  overflow: hidden;
+}
+.splash-divider::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2458A6;
+  transform-origin: left;
+  animation: splash-line 1200ms cubic-bezier(.4, 0, .2, 1) both;
+}
+.splash-name {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -.8px;
+  animation: splash-reveal 650ms ease 180ms both;
+}
+.splash-name span {
+  display: block;
+  margin-top: 9px;
+  color: #63718A;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .15px;
+}
+.splash-caption {
+  position: absolute;
+  bottom: max(36px, env(safe-area-inset-bottom));
+  color: #63718A;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+@keyframes splash-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes splash-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes splash-exit {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-splash { display: none; animation: none; }
+  .app-splash * { animation: none; }
+}

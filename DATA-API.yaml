@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0",
+  "solution": "UniBot",
+  "team": "FinHub",
+  "baseUrl": "https://unibot-helper.ru",
+  "reviewBaseUrl": "http://localhost:3000",
+  "schemaNote": "JSON-compatible YAML 1.2. Field names must be checked against organizer template when supplied.",
+  "accounts": {
+    "anonymous": "No credentials",
+    "max_user": "Own MAX account; signed initData from actual application. Do not publish secrets."
+  },
+  "checks": [
+    {
+      "name": "catalog",
+      "method": "GET",
+      "path": "/api/calculator/catalog",
+      "role": "anonymous",
+      "parameters": {},
+      "expected": {
+        "status": [
+          200
+        ],
+        "contentType": "application/json",
+        "required": [
+          "programs",
+          "calculator",
+          "prices",
+          "passingScores"
+        ]
+      }
+    },
+    {
+      "name": "content",
+      "method": "GET",
+      "path": "/api/app/content",
+      "role": "anonymous",
+      "parameters": {},
+      "expected": {
+        "status": [
+          200
+        ],
+        "contentType": "application/json",
+        "required": [
+          "dates",
+          "dormitories",
+          "scholarships",
+          "study",
+          "events"
+        ]
+      }
+    },
+    {
+      "name": "invalid-group",
+      "method": "GET",
+      "path": "/api/app/schedule",
+      "role": "anonymous",
+      "parameters": {
+        "query": {
+          "group": ""
+        }
+      },
+      "expected": {
+        "status": [
+          400
+        ],
+        "contentType": "application/json",
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "name": "reject-unsigned-profile",
+      "method": "POST",
+      "path": "/api/app/profile",
+      "role": "anonymous",
+      "parameters": {
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "action": "load",
+          "initData": ""
+        }
+      },
+      "expected": {
+        "status": [
+          401
+        ],
+        "contentType": "application/json",
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "name": "demo-schedule",
+      "environment": "review-only",
+      "method": "GET",
+      "path": "/api/app/schedule",
+      "role": "anonymous",
+      "parameters": {
+        "query": {
+          "group": "DEMO-1",
+          "date": "2026-09-29",
+          "mode": "day"
+        }
+      },
+      "expected": {
+        "status": [
+          200
+        ],
+        "contentType": "application/json",
+        "required": [
+          "found",
+          "group",
+          "lessons"
+        ]
+      }
+    }
+  ]
+}

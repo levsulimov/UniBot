@@ -1,12 +1,15 @@
 {
-  "name": "unibot",
-  "version": "0.1.0",
+  "name": "unibot-max",
+  "version": "1.0.0",
   "private": true,
+  "description": "UniBot — помощник абитуриентов и студентов Финансового университета в MAX",
   "type": "module",
+  "engines": { "node": ">=24.0.0" },
   "scripts": {
     "start": "node src/server.js",
+    "preview:app": "node scripts/preview-mini-app.js",
     "test": "node --test",
-    "check": "node --check src/*.js && node --check test/*.js"
-  },
-  "engines": { "node": ">=22.5.0" }
+    "check:content": "node scripts/check-content.js",
+    "check:tls": "node scripts/check-tls.js"
+  }
 }

@@ -1,0 +1,12 @@
+FROM node:24.21.0-bookworm-slim
+WORKDIR /app
+COPY --chown=node:node package.json package-lock.json ./
+COPY --chown=node:node src ./src
+COPY --chown=node:node web ./web
+COPY --chown=node:node content ./content
+COPY --chown=node:node fixtures ./fixtures
+COPY --chown=node:node scripts/check-content.js ./scripts/
+USER node
+RUN node scripts/check-content.js
+EXPOSE 3000
+CMD ["node", "src/review-server.js"]

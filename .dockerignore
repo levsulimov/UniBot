@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!Dockerfile.review
+!fixtures/
+!fixtures/**
+!package.json
+!package-lock.json
+!src/
+!src/**
+!web/
+!web/**
+!content/
+!content/**
+!scripts/
+!scripts/check-content.js
+!scripts/check-tls.js
+!scripts/check-ai.js
